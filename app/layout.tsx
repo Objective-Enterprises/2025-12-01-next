@@ -25,8 +25,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased p-5`}
       >
+        <h1 className='text-4xl mb-5'>Party App</h1>
         {children}
       </body>
     </html>
