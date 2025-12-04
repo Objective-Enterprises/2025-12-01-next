@@ -14,6 +14,14 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+model Assignment {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+  guestId String @db.ObjectId
+  tableId String @db.ObjectId
+  guest Guest @relation(fields: [guestId], references: [id])
+  table Table @relation(fields: [tableId], references: [id])
+}
+
 model Guest {
   id String @id @default(auto()) @map("_id") @db.ObjectId
   name String
@@ -24,12 +32,4 @@ model Table {
   id String @id @default(auto()) @map("_id") @db.ObjectId
   number Int
   assignments Assignment[]
-}
-
-model Assignment {
-  id String @id @default(auto()) @map("_id") @db.ObjectId
-  guestId String @db.ObjectId
-  tableId String @db.ObjectId
-  guest Guest @relation(fields: [guestId], references: [id])
-  table Table @relation(fields: [tableId], references: [id])
 }

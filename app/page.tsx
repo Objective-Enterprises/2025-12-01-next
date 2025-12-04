@@ -2,25 +2,36 @@ import AssignGuestForm from "@/components/AssignGuestForm"
 import CreateTableForm from "@/components/CreateTableForm"
 import InviteGuestForm from "@/components/InviteGuestForm"
 import { prisma } from "@/prisma/prisma"
+import Link from "next/link"
 
 export default async function Home() {
-  const guests = await prisma.guest.findMany()
+  const guests = await prisma.guest.findMany({
+    include: {
+      assignments: true
+    }
+  })
   const guestItems = guests.map(guest => {
+    const url = `/guest/${guest.id}`
     return (
-      <li key={guest.id}>- {guest.name}</li>
+      <Link href={url} key={guest.id}>
+        <li>- {guest.name}</li>
+      </Link>
     )
   })
   const tables = await prisma.table.findMany()
   const tableItems = tables.map(table => {
     return <div key={table.id}>- {table.number}</div>
   })
-  const assignments = await prisma.assignment.findMany()
+  const assignments = await prisma.assignment.findMany({
+    include: { 
+      guest: true,
+      table: true
+    }
+  })
   const assignmentItems = assignments.map(assignment => {
-    const guest = guests.find(guest => guest.id === assignment.guestId)
-    const table = tables.find(table => table.id === assignment.tableId)
     return (
       <div key={assignment.id}>
-        {guest?.name} - {table?.number}
+        {assignment.guest.name} - {assignment.table.number}
       </div>
     )
   })
